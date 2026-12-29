@@ -5,6 +5,12 @@
   --mint: #5DF8D8;
 }
 
+body {
+  margin: 0;
+}
+
+/* nav, logo and socials */
+
 .navbar {
   position: fixed;
   top: 0;
@@ -15,7 +21,6 @@
   justify-content: center;
   gap: 40px;
   font-family: "Fira Code", monospace;
-  font-weight: 100px;
 }
 
 .logo {
@@ -35,27 +40,6 @@
   align-self: center;
   list-style: none;
   font-weight: lighter;
-}
-
-.socials {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  list-style: none;
-  font-weight: lighter;
-}
-
-.socials {
-  position: fixed;
-  top: 50%;
-  right: 28px;
-  transform: translateY(-50%);
-}
-
-.socials img {
-  width: 30px;
-  height: 30px;
-  display: block;
 }
 
 .nav-links a {
@@ -84,17 +68,25 @@
   opacity: 1;
 }
 
-.home_page {
-    margin: 0;
-  background:
-    linear-gradient(rgba(0, 11, 19, 0.85)),
-    url("assets/background/earth3.jpg") center / cover no-repeat fixed;
+.socials {
+  position: fixed;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  list-style: none;
+  font-weight: lighter;
 }
 
-/* ================================================================================================================================*/
+.socials img {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
 
-
-/* home main section */
+/* shared page blocks */
 
 .hero {
   box-sizing: border-box;
@@ -141,6 +133,22 @@
   text-transform: uppercase;
   text-align: center;
 }
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cyan);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.bar {
+  flex: 1;
+  height: 12px;
+  border: 2px solid var(--cyan);
+}
+
 .hero-box {
   position: relative;
   margin-top: auto;
@@ -173,29 +181,17 @@
   border-right: 2px solid var(--cyan);
 }
 
-.title-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--cyan);
-  font-size: 1.1rem;
-  text-transform: uppercase;
+/* home page */
+
+.home_page {
+  background:
+    linear-gradient(rgba(0, 11, 19, 0.85)) fixed,
+    url("assets/background/earth3.jpg") center / cover no-repeat fixed;
 }
-
-.bar {
-  flex: 1;
-  height: 12px;
-  border: 2px solid var(--cyan);
-}
-
-
-/* ================================================================================================================================*/
-
 
 /* about page */
 
 .about_page {
-    margin: 0;
   background:
     linear-gradient(rgba(0, 11, 19, 0.85)) fixed,
     url("assets/background/banner2.jpg") center / cover no-repeat fixed;
@@ -222,10 +218,6 @@
   border: 1px solid var(--cyan);
 }
 
-
-/* ================================================================================================================================*/
-
-
 /* hackathons page */
 
 .hackathons-page {
@@ -238,47 +230,6 @@
   box-sizing: border-box;
   padding: 60px 160px 120px;
   font-family: "Montserrat", sans-serif;
-}
-
-.hack-header {
-  text-align: center;
-}
-
-.hack-header h2 {
-  width: max-content;
-  margin: 0 auto;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--mint);
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 5rem;
-  font-weight: normal;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-
-.hack-header h2::before,
-.hack-header h2::after {
-  content: "";
-  display: block;
-  height: 12px;
-  border: 2px solid var(--cyan);
-}
-
-.hack-header h2::before {
-  margin-bottom: 8px;
-}
-
-.hack-header h2::after {
-  margin-top: 8px;
-}
-
-.hack-subhead {
-  margin-top: 24px;
-  color: var(--cyan);
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 1.5rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .hack-blog {
@@ -328,6 +279,7 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  z-index: 1;
   width: 36px;
   height: 36px;
   padding: 9px;
@@ -483,14 +435,6 @@
   margin-top: 16px;
 }
 
-
-
-
-
-/* ================================================================================================================================*/
-
-
-
 /* contact page */
 
 .contact-page {
@@ -547,9 +491,9 @@
 }
 
 .form-actions .g-recaptcha {
-  margin-bottom: 24px;
-    display: flex;
+  display: flex;
   justify-content: center;
+  margin-bottom: 24px;
 }
 
 .contact-form button {
@@ -576,16 +520,6 @@
   color: var(--mint);
 }
 
-
-
-
-
-
-
-
-/* ================================================================================================================================*/
-
-
 /* bottom banner */
 
 .banner {
@@ -595,7 +529,6 @@
   width: 100%;
   height: 40px;
   overflow: hidden;
-
 }
 
 .ticker-track {
@@ -665,46 +598,6 @@
     transform: translateX(100vw);
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ================================================================================================================================*/
-
-
 
 /* phone */
 
@@ -807,10 +700,15 @@
   .hack-title {
     font-size: 1.5rem;
   }
-}
 
-.g-recaptcha,
-.form-status {
-  grid-column: 1;
-}
+  .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 32px;
+  }
 
+  .contact-form label {
+    padding-top: 12px;
+    text-align: left;
+  }
+}
